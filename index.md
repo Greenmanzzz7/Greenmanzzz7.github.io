@@ -10,3 +10,4 @@ title: 我的学习笔记
 ## 笔记目录
 
 - [Hello-Agents 学习笔记](./Hello-Agents学习笔记.html)
+- [学习 mini-swe-agent 的 Harness 系统](./学习mini-swe-agent的harness系统.html)
