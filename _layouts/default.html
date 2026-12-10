@@ -18,7 +18,7 @@ h1,h2,h3,h4{line-height:1.4;color:#172d38}h1{font-size:30px;margin-top:2em}h1:fi
 img{max-width:100%;height:auto;display:block;margin:24px auto}pre{padding:20px;background:#f1f5f8;border-radius:10px;overflow:auto;font-size:14px;line-height:1.65}code{font-family:ui-monospace,monospace;font-size:.88em}p code,li code{background:#eef3f5;padding:2px 5px;border-radius:4px}
 table{display:block;overflow:auto;border-collapse:collapse;font-size:15px;margin:24px 0}th,td{padding:10px 14px;border:1px solid var(--line);text-align:left}th{background:#edf4f2}
 blockquote{border-left:4px solid #6fa296;margin:24px 0;padding:8px 20px;background:#f3f8f6}
-.MathJax_Display{overflow-x:auto;overflow-y:hidden;padding:12px 0}footer{font-size:13px;color:var(--muted);margin-top:36px}
+.MathJax_Display{overflow-x:auto;overflow-y:hidden;padding:12px 0}.mermaid{margin:24px 0;text-align:center;overflow-x:auto}footer{font-size:13px;color:var(--muted);margin-top:36px}
 @media(max-width:850px){.shell{display:block;padding:20px 12px}aside{position:static;max-height:240px;margin:0 12px 24px}article{padding:24px 20px}h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -37,5 +37,21 @@ if(!h.id)h.id='section-'+i;
 const a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent;
 a.style.paddingLeft=(10+(Number(h.tagName[1])-1)*10)+'px';document.getElementById('toc').append(a);
 });
+</script>
+<script type="module">
+const mermaidBlocks = document.querySelectorAll('div.language-mermaid, pre > code.language-mermaid');
+if (mermaidBlocks.length) {
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+  mermaidBlocks.forEach((el) => {
+    const target = el.tagName === 'CODE' ? el.parentElement : el;
+    const code = el.tagName === 'CODE' ? el : (el.querySelector('code') || el);
+    const div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = code.textContent;
+    target.replaceWith(div);
+  });
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+  await mermaid.run({ querySelector: '.mermaid' });
+}
 </script>
 </body></html>
